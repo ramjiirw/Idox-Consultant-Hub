@@ -20,11 +20,11 @@
     "latestComments": 0
   },
   "schedule": {
-    "bakedAt": "2026-12-03T10:15:06.366Z",
+    "bakedAt": "2026-12-03T11:15:16.190Z",
     "courses": 71,
     "confirmed": 27,
-    "provisional": 5,
-    "booked": 37,
+    "provisional": 9,
+    "booked": 41,
     "nextCourse": "2026-12-04",
     "nextEnd": null,
     "nextTitle": "Enterprise Admin 3 - Automation & Intelligence",
