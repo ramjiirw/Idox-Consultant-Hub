@@ -1,17 +1,17 @@
 {
   "evaluations": {
-    "bakedAt": "2026-12-03T07:10:06.968Z",
-    "evals": 2931,
-    "courses": 1545,
+    "bakedAt": "2026-12-04T07:10:04.379Z",
+    "evals": 2932,
+    "courses": 1546,
     "ratings": {
-      "Excellent": 1852,
+      "Excellent": 1853,
       "Good": 984,
       "Average": 69,
       "Poor": 10,
       "Not given": 16
     },
     "pct": 97,
-    "evals12": 355,
+    "evals12": 354,
     "pct12": 99,
     "latestEval": "2026-11-30",
     "latestAuthority": "Oxford City Council",
