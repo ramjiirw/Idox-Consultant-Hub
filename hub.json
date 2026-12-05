@@ -20,17 +20,17 @@
     "latestComments": 0
   },
   "schedule": {
-    "bakedAt": "2026-12-04T22:15:05.626Z",
-    "courses": 72,
-    "confirmed": 31,
+    "bakedAt": "2026-12-05T07:05:06.060Z",
+    "courses": 71,
+    "confirmed": 29,
     "provisional": 3,
-    "booked": 41,
-    "nextCourse": "2026-12-04",
-    "nextEnd": null,
-    "nextTitle": "Enterprise Admin 3 - Automation & Intelligence",
-    "nextTrainer": "Ian Woodland",
-    "nextBooked": 2,
-    "nextConfirmed": 2,
-    "nextProvisional": 0
+    "booked": 39,
+    "nextCourse": "2026-12-09",
+    "nextEnd": "2026-12-10",
+    "nextTitle": "UMW2 Spatial Administration",
+    "nextTrainer": "Josh Elms",
+    "nextBooked": 10,
+    "nextConfirmed": 0,
+    "nextProvisional": 3
   }
 }
