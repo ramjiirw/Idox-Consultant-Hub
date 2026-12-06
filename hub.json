@@ -1,6 +1,6 @@
 {
   "evaluations": {
-    "bakedAt": "2026-12-05T07:10:05.898Z",
+    "bakedAt": "2026-12-06T07:10:06.324Z",
     "evals": 2933,
     "courses": 1547,
     "ratings": {
@@ -11,7 +11,7 @@
       "Not given": 16
     },
     "pct": 97,
-    "evals12": 354,
+    "evals12": 353,
     "pct12": 99,
     "latestEval": "2026-12-04",
     "latestAuthority": "Stroud District Council",
