@@ -20,17 +20,17 @@
     "latestComments": 1
   },
   "schedule": {
-    "bakedAt": "2026-12-07T10:15:16.000Z",
+    "bakedAt": "2026-12-07T11:15:08.818Z",
     "courses": 71,
-    "confirmed": 29,
-    "provisional": 3,
+    "confirmed": 32,
+    "provisional": 0,
     "booked": 39,
     "nextCourse": "2026-12-09",
     "nextEnd": "2026-12-10",
     "nextTitle": "UMW2 Spatial Administration",
     "nextTrainer": "Josh Elms",
     "nextBooked": 10,
-    "nextConfirmed": 0,
-    "nextProvisional": 3
+    "nextConfirmed": 3,
+    "nextProvisional": 0
   }
 }
