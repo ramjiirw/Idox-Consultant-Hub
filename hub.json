@@ -20,11 +20,11 @@
     "latestComments": 1
   },
   "schedule": {
-    "bakedAt": "2026-12-08T09:15:15.972Z",
+    "bakedAt": "2026-12-08T10:15:34.030Z",
     "courses": 71,
     "confirmed": 36,
-    "provisional": 0,
-    "booked": 43,
+    "provisional": 8,
+    "booked": 51,
     "nextCourse": "2026-12-09",
     "nextEnd": "2026-12-10",
     "nextTitle": "UMW2 Spatial Administration",
