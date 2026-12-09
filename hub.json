@@ -1,23 +1,23 @@
 {
   "evaluations": {
-    "bakedAt": "2026-12-08T07:10:06.128Z",
-    "evals": 2933,
-    "courses": 1547,
+    "bakedAt": "2026-12-09T07:10:07.430Z",
+    "evals": 2934,
+    "courses": 1548,
     "ratings": {
       "Excellent": 1854,
-      "Good": 984,
+      "Good": 985,
       "Average": 69,
       "Poor": 10,
       "Not given": 16
     },
     "pct": 97,
-    "evals12": 353,
+    "evals12": 351,
     "pct12": 99,
-    "latestEval": "2026-12-04",
-    "latestAuthority": "Stroud District Council",
-    "latestCourse": "Uniform - Enterprise Administrator 3 – Automation and Intelligence",
-    "latestTrainer": "Ian Woodland",
-    "latestComments": 1
+    "latestEval": "2026-12-07",
+    "latestAuthority": "Royal Borough of Kensington and Chelsea",
+    "latestCourse": "EDRMS - DMSGU General User",
+    "latestTrainer": "Tracey Konynenburg",
+    "latestComments": 0
   },
   "schedule": {
     "bakedAt": "2026-12-09T07:05:09.050Z",
