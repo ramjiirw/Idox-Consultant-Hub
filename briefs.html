@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- ===================== BUILD NUMBER — bump this on every change ===================== -->
-<script>window.BUILD = "2.31";</script>
+<script>window.BUILD = "2.32";</script>
 <!-- =================================================================================== -->
 <title>Idox Service Briefs</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -314,6 +314,9 @@
     body.printbrief .wrap > .pane{display:none !important}
     body.printbrief .wrap > #p4{display:block !important}
     body.printbrief #p4 > .fbar{display:none !important}
+    /* 2.32: the jump page's Back bar and its in-card Save PDF stay off paper */
+    body.printbrief #p4 > .jbar{display:none !important}
+    body.printbrief .fjpdf{display:none !important}
     body.printbrief .wrap{max-width:none;padding:0}
     /* A4 portrait at 12mm leaves roughly 790px, which trips the narrow-screen
        rule below and drops the grid to two columns, costing a whole row of
@@ -652,6 +655,34 @@
   td.c-con .cname{color:var(--petrol);font-weight:500;cursor:pointer}
   td.c-con .cnhist{display:inline-flex;vertical-align:middle;margin-left:5px;color:var(--petrol)}
   td.c-con .cnhist svg{width:13px;height:13px}
+
+  /* 2.32: the PR number opens that brief on its own page. Petrol like the
+     contact name, but underlined rather than carrying the clock, so the two
+     links never read as the same thing. */
+  td.c-pr .prlink{color:var(--petrol);font-weight:500;cursor:pointer;text-decoration:underline;
+      text-decoration-color:rgba(10,31,143,.35);text-underline-offset:3px}
+  td.c-pr .prlink:hover{text-decoration-color:var(--petrol)}
+  /* coming back, the row you opened lights up for a moment */
+  tbody tr.r.flash td,tbody tr.r.flash + tr.cmt td{animation:rowflash 1.8s ease}
+  @keyframes rowflash{0%,45%{background:var(--petrol-soft);border-color:var(--petrol)}100%{}}
+  @media (prefers-reduced-motion: reduce){tbody tr.r.flash td,tbody tr.r.flash + tr.cmt td{animation:none}}
+
+  /* The jump page: the Full Service Brief tab with its toolbar swapped for a
+     single Back button. Save PDF moves into the card, beside the description. */
+  .jbar{display:none;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--hairline);
+      border-radius:var(--radius);padding:12px 14px;margin-bottom:18px}
+  #p4.jump > .jbar{display:flex}
+  #p4.jump > .fbar{display:none}
+  .jback{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--petrol);background:var(--surface);
+      color:var(--petrol);border-radius:9px;padding:8px 15px;font-size:13px;font-weight:600;
+      transition:background .12s ease,transform .1s ease}
+  .jback:hover{background:var(--petrol-soft)}
+  .jback:active{transform:translateY(1px)}
+  .jback svg{width:15px;height:15px}
+  @media (prefers-reduced-motion: reduce){.jback{transition:none}.jback:active{transform:none}}
+  .fcell.fdesc{display:flex;align-items:flex-start;gap:18px}
+  .fdesc .fdtxt{flex:1;min-width:0}
+  .fdesc .fjpdf{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -821,6 +852,11 @@
 
   <!-- ============ TAB 4 ============ -->
   <div class="pane" id="p4">
+
+    <!-- 2.32: shown in place of the toolbar when a brief is opened from its PR number -->
+    <div class="jbar" id="p4JumpBar">
+      <button class="jback" id="p4Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to Service Delivery &amp; Ratings</button>
+    </div>
 
     <div class="fbar" id="fbar">
       <!-- row one: which briefs am I looking at -->
@@ -1367,7 +1403,9 @@ function render(){
        '<td class="cx">'+(has?'<span class="cmark">'+BUBBLE+'</span>':'')+'</td>'+
        '<td class="c-date">'+esc(dmy(r[0]))+'</td>'+
        '<td class="c-date">'+esc(dmy(r[1]))+(isNew(r)?'<span class="newpill">new</span>':'')+'</td>'+
-       '<td class="c-pr">'+esc(r[2])+'</td>'+
+       '<td class="c-pr">'+((r[2]!==''&&r[2]!=null)
+          ?'<span class="prlink" data-j="'+ri+'" title="Open the full service brief">'+esc(r[2])+'</span>'
+          :'')+'</td>'+
        '<td class="c-auth">'+esc(r[3])+'</td>'+
        '<td class="c-con">'+conNameCell(r,ri)+'</td>'+
        '<td class="c-desc">'+esc(r[5])+'</td>'+
@@ -1387,6 +1425,14 @@ function render(){
     el.addEventListener('click',function(e){
       e.stopPropagation();
       openPerson(slice[+el.getAttribute('data-p')]);
+    });
+  });
+
+  /* 2.32: the PR opens the brief, and does not open or close the comment */
+  $('tb').querySelectorAll('td.c-pr .prlink').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.stopPropagation();
+      openJump(slice[+el.getAttribute('data-j')]);
     });
   });
 
@@ -1547,6 +1593,9 @@ document.querySelectorAll('.tblwrap thead th[data-s]').forEach(function(th){
 });
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click',function(){
+    /* 2.32: any tab click leaves the jump page, so Full Service Brief comes
+       back with its own toolbar and the brief it was last on */
+    if(JUMP)exitJump();
     document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
     document.querySelectorAll('.pane').forEach(function(x){x.classList.remove('on');});
     t.classList.add('on');
@@ -2653,7 +2702,7 @@ var FCLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function fv(v){return v?esc(v):'<span class="fem">&mdash;</span>';}
 function fnote(v){return v?esc(v).replace(/\n/g,'<br>'):'<span class="fem">&mdash;</span>';}
 
-function form4(r){
+function form4(r,jump){
   var dl='',i;
   for(i=0;i<6;i++){
     dl+='<div class="sdrow"><span class="sdn">'+(i+1)+'</span><span class="sdv">'+fv(r[12+i])+'</span></div>';
@@ -2678,7 +2727,12 @@ function form4(r){
         (r[6]?esc(r[6]):'no delivery type')+' &middot; '+esc(r[7]||'no consultant')+'</div></div>'+
         '<div class="fsp"></div><span class="pill ghost lg">'+esc(r[8]||'Not rated')+'</span></div>'+
       '<div class="fgrid">'+
-        '<div class="fcell full"><div class="fk">Delivery description</div><div class="fv lead">'+fv(r[5])+'</div></div>'+
+        /* 2.32: on the jump page Save PDF sits on the right of the
+           description, below the rating in the header */
+        (jump
+          ? '<div class="fcell full fdesc"><div class="fdtxt"><div class="fk">Delivery description</div><div class="fv lead">'+fv(r[5])+'</div></div>'+
+            '<button class="fpdf fjpdf" id="p4JPdf">'+PDFIC+'Save PDF</button></div>'
+          : '<div class="fcell full"><div class="fk">Delivery description</div><div class="fv lead">'+fv(r[5])+'</div></div>')+
         '<div class="fcell rest"><div class="fk">Delivery date</div><div class="fv big">'+(dmy(r[0])||'<span class="fem">&mdash;</span>')+'</div></div>'+
         '<div class="fcell rest"><div class="fk">Returned</div><div class="fv big">'+(dmy(r[1])||'<span class="fem">&mdash;</span>')+'</div></div>'+
         '<div class="fcell rest"><div class="fk">Days delivered</div><div class="fv big">'+(r[11]===''||r[11]==null?'<span class="fem">&mdash;</span>':esc(String(r[11])))+'</div></div>'+
@@ -2871,8 +2925,10 @@ $('r4Unr').addEventListener('click',function(){setRet4('unr');});
    scoped by selector, so a portrait rule is injected for the duration of the
    print and removed afterwards — a later @page declaration wins. */
 function printBrief(){
-  if(!cur4())return;
-  var btn=$('p4Pdf'),label=btn.innerHTML;
+  /* 2.32: on the jump page the brief is the one jumped to, whatever this
+     tab's own filters hold, and the button is the one inside the card */
+  if(!JUMP&&!cur4())return;
+  var btn=JUMP?$('p4JPdf'):$('p4Pdf'),label=btn.innerHTML;
   btn.disabled=true;btn.textContent='Preparing\u2026';
   var st=document.createElement('style');
   st.id='p4PrintPage';
@@ -2893,6 +2949,56 @@ function printBrief(){
   window.print();
 }
 $('p4Pdf').addEventListener('click',printBrief);
+
+/* ---------- 2.32: the jump page --------------------------------------------
+   Clicking a PR number on the Service Delivery & Ratings tab shows that one
+   brief on the Full Service Brief pane, with the toolbar replaced by a single
+   Back button. The tab's own state — filters, the brief it was on — is not
+   touched, so opening the tab normally afterwards finds it as you left it.
+   Back returns to the same page and scroll position on tab 1, and the row
+   you opened lights up for a moment. */
+var JUMP=null;
+var PDFIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="13" width="12" height="8"/><path d="M6 17H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/></svg>';
+
+function showPane(id){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-pane')===id);});
+  document.querySelectorAll('.pane').forEach(function(x){x.classList.toggle('on',x.id===id);});
+}
+function openJump(r){
+  if(!r)return;
+  JUMP={key:rowKey(r),y:window.pageYOffset};
+  document.querySelectorAll('.ddpop').forEach(function(p){p.classList.remove('on');});
+  showPane('p4');
+  $('p4').classList.add('jump');
+  var st=$('p4Stage');
+  st.innerHTML=form4(r,true);
+  $('p4JPdf').addEventListener('click',printBrief);
+  if(!REDUCED){st.classList.remove('fadein');void st.offsetWidth;st.classList.add('fadein');}
+  window.scrollTo(0,0);
+}
+/* Leaves the jump page and puts the tab's own brief back on the stage. */
+function exitJump(){
+  JUMP=null;
+  $('p4').classList.remove('jump');
+  render4();
+}
+function backJump(){
+  if(!JUMP)return;
+  var j=JUMP;
+  exitJump();
+  showPane('p1');
+  window.scrollTo(0,j.y);
+  var rows=$('tb').querySelectorAll('tr.r');
+  for(var i=0;i<rows.length;i++){
+    if(rows[i].getAttribute('data-k')===j.key){
+      var tr=rows[i];
+      tr.classList.add('flash');
+      setTimeout(function(){tr.classList.remove('flash');},1900);
+      break;
+    }
+  }
+}
+$('p4Back').addEventListener('click',backJump);
 
 /* Jumps to the top of whatever the filters leave, not to the newest brief on
    file — the two are the same only when nothing is filtered. */
@@ -2931,6 +3037,7 @@ $('p4Clear').addEventListener('click',function(){
 /* Arrow keys step, but only on this tab and never while typing. */
 document.addEventListener('keydown',function(e){
   if(!$('p4').classList.contains('on'))return;
+  if(JUMP)return;   /* 2.32: the jump page shows one brief only */
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
   if(document.querySelector('.ddpop.on'))return;
   if(e.key==='ArrowLeft'){e.preventDefault();step4(-1);}
