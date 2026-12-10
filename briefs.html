@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- ===================== BUILD NUMBER — bump this on every change ===================== -->
-<script>window.BUILD = "2.32";</script>
+<script>window.BUILD = "2.33";</script>
 <!-- =================================================================================== -->
 <title>Idox Service Briefs</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -314,9 +314,8 @@
     body.printbrief .wrap > .pane{display:none !important}
     body.printbrief .wrap > #p4{display:block !important}
     body.printbrief #p4 > .fbar{display:none !important}
-    /* 2.32: the jump page's Back bar and its in-card Save PDF stay off paper */
+    /* 2.32: the jump page's bar — Back and its Save PDF — stays off paper */
     body.printbrief #p4 > .jbar{display:none !important}
-    body.printbrief .fjpdf{display:none !important}
     body.printbrief .wrap{max-width:none;padding:0}
     /* A4 portrait at 12mm leaves roughly 790px, which trips the narrow-screen
        rule below and drops the grid to two columns, costing a whole row of
@@ -662,10 +661,29 @@
   td.c-pr .prlink{color:var(--petrol);font-weight:500;cursor:pointer;text-decoration:underline;
       text-decoration-color:rgba(10,31,143,.35);text-underline-offset:3px}
   td.c-pr .prlink:hover{text-decoration-color:var(--petrol)}
-  /* coming back, the row you opened lights up for a moment */
-  tbody tr.r.flash td,tbody tr.r.flash + tr.cmt td{animation:rowflash 1.8s ease}
-  @keyframes rowflash{0%,45%{background:var(--petrol-soft);border-color:var(--petrol)}100%{}}
-  @media (prefers-reduced-motion: reduce){tbody tr.r.flash td,tbody tr.r.flash + tr.cmt td{animation:none}}
+  /* 2.33: coming back, the row you opened pulses blue twice with a thick
+     petrol outline, then holds in amber until you scroll. The two colours are
+     registered properties so they can be animated on the row and read by its
+     cells — and by the comment row beneath, which is part of the same card. */
+  @property --rc{syntax:'<color>';inherits:true;initial-value:#C8741A}
+  @property --rb{syntax:'<color>';inherits:true;initial-value:#FBEFE2}
+  .tblwrap tbody tr.r.retmark,
+  .tblwrap tbody tr.r.retmark + tr.cmt{--rc:var(--amber);--rb:var(--amber-soft);animation:retpulse .42s ease-in-out 3 alternate}
+  @keyframes retpulse{from{--rc:#0A1F8F;--rb:#BFDDF5}to{--rc:#C8741A;--rb:#FBEFE2}}
+  .tblwrap tbody tr.r.retmark td,
+  .tblwrap tbody tr.r.retmark + tr.cmt td{background:var(--rb);border-color:var(--rc);transition:none}
+  .tblwrap tbody tr.r.retmark:not(.open) td{box-shadow:inset 0 2px 0 var(--rc),inset 0 -2px 0 var(--rc)}
+  .tblwrap tbody tr.r.retmark:not(.open) td:first-child{box-shadow:inset 0 2px 0 var(--rc),inset 0 -2px 0 var(--rc),inset 2px 0 0 var(--rc)}
+  .tblwrap tbody tr.r.retmark:not(.open) td:last-child{box-shadow:inset 0 2px 0 var(--rc),inset 0 -2px 0 var(--rc),inset -2px 0 0 var(--rc)}
+  .tblwrap tbody tr.r.retmark.open td{box-shadow:inset 0 2px 0 var(--rc)}
+  .tblwrap tbody tr.r.retmark.open td:first-child{box-shadow:inset 0 2px 0 var(--rc),inset 2px 0 0 var(--rc)}
+  .tblwrap tbody tr.r.retmark.open td:last-child{box-shadow:inset 0 2px 0 var(--rc),inset -2px 0 0 var(--rc)}
+  .tblwrap tbody tr.r.retmark + tr.cmt td{box-shadow:inset 0 -2px 0 var(--rc)}
+  .tblwrap tbody tr.r.retmark + tr.cmt td:first-child{box-shadow:inset 0 -2px 0 var(--rc),inset 2px 0 0 var(--rc)}
+  .tblwrap tbody tr.r.retmark + tr.cmt td:last-child{box-shadow:inset 0 -2px 0 var(--rc),inset -2px 0 0 var(--rc)}
+  @media (prefers-reduced-motion: reduce){
+    .tblwrap tbody tr.r.retmark,.tblwrap tbody tr.r.retmark + tr.cmt{animation:none}
+  }
 
   /* The jump page: the Full Service Brief tab with its toolbar swapped for a
      single Back button. Save PDF moves into the card, beside the description. */
@@ -680,9 +698,6 @@
   .jback:active{transform:translateY(1px)}
   .jback svg{width:15px;height:15px}
   @media (prefers-reduced-motion: reduce){.jback{transition:none}.jback:active{transform:none}}
-  .fcell.fdesc{display:flex;align-items:flex-start;gap:18px}
-  .fdesc .fdtxt{flex:1;min-width:0}
-  .fdesc .fjpdf{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -856,6 +871,9 @@
     <!-- 2.32: shown in place of the toolbar when a brief is opened from its PR number -->
     <div class="jbar" id="p4JumpBar">
       <button class="jback" id="p4Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to Service Delivery &amp; Ratings</button>
+      <div class="fsp"></div>
+      <!-- 2.33: Save PDF at the far right of the bar, rather than in the card -->
+      <button class="fpdf" id="p4JPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="13" width="12" height="8"/><path d="M6 17H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/></svg>Save PDF</button>
     </div>
 
     <div class="fbar" id="fbar">
@@ -2702,7 +2720,7 @@ var FCLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function fv(v){return v?esc(v):'<span class="fem">&mdash;</span>';}
 function fnote(v){return v?esc(v).replace(/\n/g,'<br>'):'<span class="fem">&mdash;</span>';}
 
-function form4(r,jump){
+function form4(r){
   var dl='',i;
   for(i=0;i<6;i++){
     dl+='<div class="sdrow"><span class="sdn">'+(i+1)+'</span><span class="sdv">'+fv(r[12+i])+'</span></div>';
@@ -2727,12 +2745,7 @@ function form4(r,jump){
         (r[6]?esc(r[6]):'no delivery type')+' &middot; '+esc(r[7]||'no consultant')+'</div></div>'+
         '<div class="fsp"></div><span class="pill ghost lg">'+esc(r[8]||'Not rated')+'</span></div>'+
       '<div class="fgrid">'+
-        /* 2.32: on the jump page Save PDF sits on the right of the
-           description, below the rating in the header */
-        (jump
-          ? '<div class="fcell full fdesc"><div class="fdtxt"><div class="fk">Delivery description</div><div class="fv lead">'+fv(r[5])+'</div></div>'+
-            '<button class="fpdf fjpdf" id="p4JPdf">'+PDFIC+'Save PDF</button></div>'
-          : '<div class="fcell full"><div class="fk">Delivery description</div><div class="fv lead">'+fv(r[5])+'</div></div>')+
+        '<div class="fcell full"><div class="fk">Delivery description</div><div class="fv lead">'+fv(r[5])+'</div></div>'+
         '<div class="fcell rest"><div class="fk">Delivery date</div><div class="fv big">'+(dmy(r[0])||'<span class="fem">&mdash;</span>')+'</div></div>'+
         '<div class="fcell rest"><div class="fk">Returned</div><div class="fv big">'+(dmy(r[1])||'<span class="fem">&mdash;</span>')+'</div></div>'+
         '<div class="fcell rest"><div class="fk">Days delivered</div><div class="fv big">'+(r[11]===''||r[11]==null?'<span class="fem">&mdash;</span>':esc(String(r[11])))+'</div></div>'+
@@ -2956,9 +2969,8 @@ $('p4Pdf').addEventListener('click',printBrief);
    Back button. The tab's own state — filters, the brief it was on — is not
    touched, so opening the tab normally afterwards finds it as you left it.
    Back returns to the same page and scroll position on tab 1, and the row
-   you opened lights up for a moment. */
+   you opened pulses, then stays highlighted until you scroll (2.33). */
 var JUMP=null;
-var PDFIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="13" width="12" height="8"/><path d="M6 17H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/></svg>';
 
 function showPane(id){
   document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-pane')===id);});
@@ -2971,8 +2983,7 @@ function openJump(r){
   showPane('p4');
   $('p4').classList.add('jump');
   var st=$('p4Stage');
-  st.innerHTML=form4(r,true);
-  $('p4JPdf').addEventListener('click',printBrief);
+  st.innerHTML=form4(r);
   if(!REDUCED){st.classList.remove('fadein');void st.offsetWidth;st.classList.add('fadein');}
   window.scrollTo(0,0);
 }
@@ -2988,17 +2999,26 @@ function backJump(){
   exitJump();
   showPane('p1');
   window.scrollTo(0,j.y);
+  clearRetMark();
   var rows=$('tb').querySelectorAll('tr.r');
   for(var i=0;i<rows.length;i++){
     if(rows[i].getAttribute('data-k')===j.key){
-      var tr=rows[i];
-      tr.classList.add('flash');
-      setTimeout(function(){tr.classList.remove('flash');},1900);
+      rows[i].classList.add('retmark');
+      /* The jump back to your place is itself a scroll, so the listener is
+         only attached once that has settled. After that, the first scroll of
+         your own clears the highlight. A refresh clears it too — nothing is
+         saved. */
+      setTimeout(function(){window.addEventListener('scroll',clearRetMark);},300);
       break;
     }
   }
 }
+function clearRetMark(){
+  window.removeEventListener('scroll',clearRetMark);
+  document.querySelectorAll('tr.retmark').forEach(function(x){x.classList.remove('retmark');});
+}
 $('p4Back').addEventListener('click',backJump);
+$('p4JPdf').addEventListener('click',printBrief);
 
 /* Jumps to the top of whatever the filters leave, not to the newest brief on
    file — the two are the same only when nothing is filtered. */
