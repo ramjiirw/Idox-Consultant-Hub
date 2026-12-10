@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- ===================== BUILD NUMBER — bump this on every change ===================== -->
-<script>window.BUILD = "2.33";</script>
+<script>window.BUILD = "2.34";</script>
 <!-- =================================================================================== -->
 <title>Idox Service Briefs</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -681,6 +681,10 @@
   .tblwrap tbody tr.r.retmark + tr.cmt td{box-shadow:inset 0 -2px 0 var(--rc)}
   .tblwrap tbody tr.r.retmark + tr.cmt td:first-child{box-shadow:inset 0 -2px 0 var(--rc),inset 2px 0 0 var(--rc)}
   .tblwrap tbody tr.r.retmark + tr.cmt td:last-child{box-shadow:inset 0 -2px 0 var(--rc),inset -2px 0 0 var(--rc)}
+  /* 2.34: the comment is one cell spanning the row, so it is first and last
+     at once and the rule above was overriding the left edge. This one draws
+     left, right and bottom together. */
+  .tblwrap tbody tr.r.retmark + tr.cmt td:first-child:last-child{box-shadow:inset 0 -2px 0 var(--rc),inset 2px 0 0 var(--rc),inset -2px 0 0 var(--rc)}
   @media (prefers-reduced-motion: reduce){
     .tblwrap tbody tr.r.retmark,.tblwrap tbody tr.r.retmark + tr.cmt{animation:none}
   }
@@ -1418,7 +1422,8 @@ function render(){
     var dflt=UI.showCmt;
     var open=has && (UI.open[key]===undefined ? dflt : UI.open[key]);
     h+='<tr class="r'+(has?' hascm':'')+(open?' open':'')+'" data-k="'+esc(key)+'">'+
-       '<td class="cx">'+(has?'<span class="cmark">'+BUBBLE+'</span>':'')+'</td>'+
+       /* 2.34: the tooltip says what a click will do */
+       '<td class="cx">'+(has?'<span class="cmark" title="'+(open?'Hide customer comment':'Show customer comment')+'">'+BUBBLE+'</span>':'')+'</td>'+
        '<td class="c-date">'+esc(dmy(r[0]))+'</td>'+
        '<td class="c-date">'+esc(dmy(r[1]))+(isNew(r)?'<span class="newpill">new</span>':'')+'</td>'+
        '<td class="c-pr">'+((r[2]!==''&&r[2]!=null)
