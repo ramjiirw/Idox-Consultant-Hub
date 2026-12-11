@@ -20,11 +20,11 @@
     "latestComments": 0
   },
   "schedule": {
-    "bakedAt": "2026-12-11T07:05:06.553Z",
+    "bakedAt": "2026-12-11T07:15:13.763Z",
     "courses": 72,
     "confirmed": 29,
-    "provisional": 2,
-    "booked": 35,
+    "provisional": 4,
+    "booked": 37,
     "nextCourse": "2026-12-14",
     "nextEnd": null,
     "nextTitle": "System Supervisor 1- People & Permissions AM",
