@@ -1,22 +1,22 @@
 {
   "evaluations": {
-    "bakedAt": "2026-12-10T07:10:05.975Z",
-    "evals": 2934,
-    "courses": 1548,
+    "bakedAt": "2026-12-11T07:10:08.948Z",
+    "evals": 2935,
+    "courses": 1549,
     "ratings": {
-      "Excellent": 1854,
+      "Excellent": 1855,
       "Good": 985,
       "Average": 69,
       "Poor": 10,
       "Not given": 16
     },
     "pct": 97,
-    "evals12": 351,
+    "evals12": 352,
     "pct12": 99,
-    "latestEval": "2026-12-07",
-    "latestAuthority": "Royal Borough of Kensington and Chelsea",
-    "latestCourse": "EDRMS - DMSGU General User",
-    "latestTrainer": "Tracey Konynenburg",
+    "latestEval": "2026-12-10",
+    "latestAuthority": "East Devon District Council",
+    "latestCourse": "Uniform - Spatial Unimap Web End User",
+    "latestTrainer": "Adelle Barry",
     "latestComments": 0
   },
   "schedule": {
