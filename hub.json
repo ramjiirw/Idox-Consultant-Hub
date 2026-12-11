@@ -20,17 +20,17 @@
     "latestComments": 0
   },
   "schedule": {
-    "bakedAt": "2026-12-10T22:15:06.396Z",
-    "courses": 73,
-    "confirmed": 32,
+    "bakedAt": "2026-12-11T07:05:06.553Z",
+    "courses": 72,
+    "confirmed": 29,
     "provisional": 2,
-    "booked": 45,
-    "nextCourse": "2026-12-09",
-    "nextEnd": "2026-12-10",
-    "nextTitle": "UMW2 Spatial Administration",
-    "nextTrainer": "Josh Elms",
-    "nextBooked": 10,
-    "nextConfirmed": 3,
+    "booked": 35,
+    "nextCourse": "2026-12-14",
+    "nextEnd": null,
+    "nextTitle": "System Supervisor 1- People & Permissions AM",
+    "nextTrainer": "Sam Alderson",
+    "nextBooked": 1,
+    "nextConfirmed": 1,
     "nextProvisional": 0
   }
 }
