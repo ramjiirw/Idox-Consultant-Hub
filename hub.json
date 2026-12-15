@@ -20,11 +20,11 @@
     "latestComments": 2
   },
   "schedule": {
-    "bakedAt": "2026-12-15T09:15:09.328Z",
+    "bakedAt": "2026-12-15T10:15:16.926Z",
     "courses": 70,
     "confirmed": 26,
-    "provisional": 2,
-    "booked": 32,
+    "provisional": 5,
+    "booked": 35,
     "nextCourse": "2026-12-15",
     "nextEnd": null,
     "nextTitle": "System Supervisor 3 - Beyond the Default AM",
