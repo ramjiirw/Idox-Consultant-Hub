@@ -20,17 +20,17 @@
     "latestComments": 2
   },
   "schedule": {
-    "bakedAt": "2026-12-15T22:15:05.098Z",
-    "courses": 70,
-    "confirmed": 26,
+    "bakedAt": "2026-12-16T07:05:06.011Z",
+    "courses": 68,
+    "confirmed": 23,
     "provisional": 7,
-    "booked": 37,
-    "nextCourse": "2026-12-15",
+    "booked": 34,
+    "nextCourse": "2026-12-16",
     "nextEnd": null,
-    "nextTitle": "System Supervisor 3 - Beyond the Default AM",
-    "nextTrainer": "Sam Alderson",
-    "nextBooked": 2,
-    "nextConfirmed": 2,
+    "nextTitle": "Document Templates 1 - Foundations and Fundamentals AM",
+    "nextTrainer": "Tracey Konynenburg",
+    "nextBooked": 3,
+    "nextConfirmed": 3,
     "nextProvisional": 0
   }
 }
