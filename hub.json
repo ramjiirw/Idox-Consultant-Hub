@@ -1,17 +1,17 @@
 {
   "evaluations": {
-    "bakedAt": "2026-12-15T07:10:16.336Z",
-    "evals": 2939,
+    "bakedAt": "2026-12-16T07:10:06.308Z",
+    "evals": 2940,
     "courses": 1552,
     "ratings": {
       "Excellent": 1859,
-      "Good": 985,
+      "Good": 986,
       "Average": 69,
       "Poor": 10,
       "Not given": 16
     },
     "pct": 97,
-    "evals12": 356,
+    "evals12": 355,
     "pct12": 99,
     "latestEval": "2026-12-14",
     "latestAuthority": "Teignbridge District Council",
