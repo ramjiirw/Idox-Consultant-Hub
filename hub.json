@@ -20,11 +20,11 @@
     "latestComments": 2
   },
   "schedule": {
-    "bakedAt": "2026-12-16T07:05:06.011Z",
+    "bakedAt": "2026-12-16T16:15:07.265Z",
     "courses": 68,
     "confirmed": 23,
-    "provisional": 7,
-    "booked": 34,
+    "provisional": 15,
+    "booked": 42,
     "nextCourse": "2026-12-16",
     "nextEnd": null,
     "nextTitle": "Document Templates 1 - Foundations and Fundamentals AM",
