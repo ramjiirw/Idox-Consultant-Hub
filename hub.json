@@ -20,17 +20,17 @@
     "latestComments": 0
   },
   "schedule": {
-    "bakedAt": "2026-12-17T22:15:04.728Z",
-    "courses": 66,
-    "confirmed": 17,
+    "bakedAt": "2026-12-18T07:05:07.349Z",
+    "courses": 64,
+    "confirmed": 11,
     "provisional": 15,
-    "booked": 36,
-    "nextCourse": "2026-12-17",
+    "booked": 30,
+    "nextCourse": "2026-12-21",
     "nextEnd": null,
-    "nextTitle": "Document Templates 3 - Merge, Create, Repeat AM",
+    "nextTitle": "Document Templates 2 - Smart Logic in Action PM",
     "nextTrainer": "Tracey Konynenburg",
-    "nextBooked": 3,
-    "nextConfirmed": 3,
+    "nextBooked": 0,
+    "nextConfirmed": 0,
     "nextProvisional": 0
   }
 }
