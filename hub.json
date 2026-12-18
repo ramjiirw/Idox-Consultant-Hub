@@ -1,22 +1,22 @@
 {
   "evaluations": {
-    "bakedAt": "2026-12-17T07:10:07.265Z",
-    "evals": 2944,
-    "courses": 1554,
+    "bakedAt": "2026-12-18T07:10:06.160Z",
+    "evals": 2946,
+    "courses": 1556,
     "ratings": {
-      "Excellent": 1863,
+      "Excellent": 1865,
       "Good": 986,
       "Average": 69,
       "Poor": 10,
       "Not given": 16
     },
     "pct": 97,
-    "evals12": 359,
+    "evals12": 361,
     "pct12": 99,
     "latestEval": "2026-12-16",
-    "latestAuthority": "Broadland",
-    "latestCourse": "Acolaid - Introduction Training",
-    "latestTrainer": "Adelle Barry",
+    "latestAuthority": "Rushcliffe Borough Council",
+    "latestCourse": "Acolaid - Document Template Training",
+    "latestTrainer": "Tracey Konynenburg",
     "latestComments": 0
   },
   "schedule": {
