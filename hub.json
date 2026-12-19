@@ -1,23 +1,23 @@
 {
   "evaluations": {
-    "bakedAt": "2026-12-18T07:10:06.160Z",
-    "evals": 2946,
-    "courses": 1556,
+    "bakedAt": "2026-12-19T07:10:07.362Z",
+    "evals": 2949,
+    "courses": 1559,
     "ratings": {
-      "Excellent": 1865,
-      "Good": 986,
+      "Excellent": 1867,
+      "Good": 987,
       "Average": 69,
       "Poor": 10,
       "Not given": 16
     },
     "pct": 97,
-    "evals12": 361,
+    "evals12": 359,
     "pct12": 99,
-    "latestEval": "2026-12-16",
-    "latestAuthority": "Rushcliffe Borough Council",
-    "latestCourse": "Acolaid - Document Template Training",
-    "latestTrainer": "Tracey Konynenburg",
-    "latestComments": 0
+    "latestEval": "2026-12-18",
+    "latestAuthority": "Strata",
+    "latestCourse": "Uniform - Document Templates Training Course",
+    "latestTrainer": "Adelle Barry",
+    "latestComments": 1
   },
   "schedule": {
     "bakedAt": "2026-12-19T07:05:10.900Z",
