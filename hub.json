@@ -20,14 +20,14 @@
     "latestComments": 1
   },
   "schedule": {
-    "bakedAt": "2026-12-21T22:15:07.713Z",
-    "courses": 64,
+    "bakedAt": "2026-12-22T07:05:10.034Z",
+    "courses": 63,
     "confirmed": 11,
     "provisional": 15,
     "booked": 30,
-    "nextCourse": "2026-12-21",
+    "nextCourse": "2026-12-22",
     "nextEnd": null,
-    "nextTitle": "Document Templates 2 - Smart Logic in Action PM",
+    "nextTitle": "Document Templates 4 - Power features unlocked PM",
     "nextTrainer": "Tracey Konynenburg",
     "nextBooked": 0,
     "nextConfirmed": 0,
