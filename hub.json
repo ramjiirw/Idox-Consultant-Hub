@@ -20,11 +20,11 @@
     "latestComments": 1
   },
   "schedule": {
-    "bakedAt": "2026-12-22T07:05:10.034Z",
+    "bakedAt": "2026-12-22T19:15:15.565Z",
     "courses": 63,
-    "confirmed": 11,
+    "confirmed": 17,
     "provisional": 15,
-    "booked": 30,
+    "booked": 36,
     "nextCourse": "2026-12-22",
     "nextEnd": null,
     "nextTitle": "Document Templates 4 - Power features unlocked PM",
