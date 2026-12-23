@@ -20,10 +20,10 @@
     "latestComments": 1
   },
   "schedule": {
-    "bakedAt": "2026-12-23T18:15:13.590Z",
+    "bakedAt": "2026-12-23T19:15:06.028Z",
     "courses": 62,
-    "confirmed": 17,
-    "provisional": 15,
+    "confirmed": 20,
+    "provisional": 12,
     "booked": 36,
     "nextCourse": "2027-01-12",
     "nextEnd": "2027-01-13",
