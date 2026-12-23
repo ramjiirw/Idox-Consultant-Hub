@@ -20,15 +20,15 @@
     "latestComments": 1
   },
   "schedule": {
-    "bakedAt": "2026-12-22T22:15:16.300Z",
-    "courses": 63,
+    "bakedAt": "2026-12-23T07:05:15.735Z",
+    "courses": 62,
     "confirmed": 17,
     "provisional": 15,
     "booked": 36,
-    "nextCourse": "2026-12-22",
-    "nextEnd": null,
-    "nextTitle": "Document Templates 4 - Power features unlocked PM",
-    "nextTrainer": "Tracey Konynenburg",
+    "nextCourse": "2027-01-12",
+    "nextEnd": "2027-01-13",
+    "nextTitle": "UMW2 Spatial Administration",
+    "nextTrainer": "Josh Elms",
     "nextBooked": 0,
     "nextConfirmed": 0,
     "nextProvisional": 0
